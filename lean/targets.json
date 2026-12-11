@@ -24,6 +24,30 @@
           "value": "这项猜想追问，给定两个约化态时，达到全局最大负性的联合态是否必能通过单份态的局部滤波逼近最大纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two, singular density matrices and tied maximizers remain in scope. The projector uses the given ambient dimension. Positive trace is required at each normalized output.",
+        "correspondence": {
+          "conclusion": "Every such maximizer admits two local filter sequences with strictly positive success probability at each index tending to zero and normalized output converging to the ambient maximally entangled projector.",
+          "correspondence": "The Lean target uses finite complex matrices, the two distinct partial traces, second factor partial transpose, and the equivalent unitary variational trace norm. Per index positive rescaling converts the local filters to contractions, and entrywise convergence implements the finite dimensional output limit.",
+          "definitions": "Section II B defines the feasible set and equation 15 specifies the maximally entangled projector. Equations 4 and 32 supply negativity and quasidistillation respectively.",
+          "hypotheses": "Both local Hilbert spaces have the same finite dimension at least two. Their prescribed marginals are density matrices, and the joint state is a global negativity maximizer among the states with exactly those two marginals.",
+          "reviewer": "site-review-DDkD-CuDM_-XKE8NqDLZEvMVEyPt83TKLDcHz-oAhTI",
+          "scope": "This is the general conjecture in Section III B of the five authors. Section IV concerns the global optimality of particular two qutrit candidates. The theorems and appendices of Section III B provide criteria within specified classes.",
+          "source_statement": "The final paragraph of Section III B on page six of arXiv version two asks whether all maximally entangled states at fixed marginals are quasidistillable in arbitrary dimensions. The preceding discussion specifies negativity maximization."
+        },
+        "dependencies": "The target imports Mathlib for finite matrices, complex numbers, finite sums, real suprema and filters. The mathematical comparisons use equations 4, 15 and 32 and the fixed marginal set from Section II B.",
+        "domains": "The domain consists of finite bipartite complex states on equal local dimensions, with all local density matrices as prescribed marginals and all compatible joint density matrices as competitors.",
+        "evidence": {
+          "audit_sha256": "f18557520962ddec7a0c73cbe1e99ac5875815c69f14c185664d32953223d068",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8fa747325799682542478aee384f76111302dd59362442b004e4a6a95bdbfaa"
+        },
+        "nonvacuity": "The product of the two marginals supplies a feasible state. Compactness and continuity guarantee that negativity attains a maximum in each such feasible set.",
+        "preparer": "site-publication-260ce3676cd8a15e59ae6065151a8c46c0b14565",
+        "reviewer": "site-review-DDkD-CuDM_-XKE8NqDLZEvMVEyPt83TKLDcHz-oAhTI",
+        "source_sha256": "ccfa4420e388a3f47abb39f5bbbbfd10801b9458c0e8fa50ad0aaa51886f4f1f",
+        "target_digest": "2faf7dff786dc6c1f296ec7a5f2be951a525ce1bf8723700e988ea1d579c02c0"
+      },
       "source": {
         "authors": [
           "Giuseppe Baio",
@@ -38,7 +62,7 @@
         "revision": "260ce3676cd8a15e59ae6065151a8c46c0b14565",
         "sha256": "ccfa4420e388a3f47abb39f5bbbbfd10801b9458c0e8fa50ad0aaa51886f4f1f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2faf7dff786dc6c1f296ec7a5f2be951a525ce1bf8723700e988ea1d579c02c0"
     }
   }
