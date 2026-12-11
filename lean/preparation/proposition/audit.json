@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. A density matrix can have zero eigenvalues because the source does not impose invertibility or strict positivity on either marginal.",
+      "clause": "dimension",
+      "conclusion": "Each allowed pair enters the subsequent universal implication about its joint negativity maximizers in the same ambient dimension.",
+      "definitions": "Both factors have the same finite complex dimension. Finite indices label the computational basis and pairs of those indices label the joint basis.",
+      "dependencies": "The dimension and instances for finite index sets supply matrix arithmetic and the finite sums that define each local partial trace.",
+      "hypotheses": "The shared dimension has lower bound two and both specified marginals are Hermitian positive semidefinite with trace one.",
+      "nonvacuity": "Every allowed pair is realized by its tensor product, which is a joint density matrix with the specified two reductions.",
+      "quantifiers": "The target starts with every natural dimension at least two. Lines thirty two and thirty three quantify within that dimension over both local matrices and require each to be a density matrix.",
+      "scope_and_credit": "Baio, Chruściński, Horodecki, Messina and Sarbicki give the equal dimensional setting before equation 22 and state the conjecture at the end of Section III B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonnegative quadratic form admits zero eigenvalues for local and joint states. The trace constraint is equality to one even on the boundary.",
+      "clause": "feasible-states",
+      "conclusion": "The feasible set is precisely the joint density matrices with those two reductions. The target partial traces sum the corresponding equal row and column indices.",
+      "definitions": "Positive semidefiniteness is Hermitian symmetry together with a nonnegative quadratic form on every vector. A density matrix also has trace one.",
+      "dependencies": "The target defines both partial traces by finite sums and checks positive semidefiniteness by the real quadratic form of a Hermitian matrix.",
+      "hypotheses": "Tracing out the second factor must give the first specified marginal. Tracing out the first factor must give the second specified marginal.",
+      "nonvacuity": "The tensor product of the marginal matrices has trace one, is positive semidefinite, and gives both required partial traces.",
+      "quantifiers": "Feasibility is a predicate on every joint matrix for the current fixed pair. The target applies the same predicate to the subject state and to each competitor.",
+      "scope_and_credit": "The feasible set is defined in Section II B on page three and used by the five proposers in the Section III B conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular matrices have zero singular values and use the same norm formula. Positive partial transpose density matrices can have zero negativity.",
+      "clause": "negativity",
+      "conclusion": "The resulting scalar is equation 4, which orders the feasible density matrices for the conjecture. Both compared states use the same factor convention.",
+      "definitions": "The partial transpose exchanges the second factor row and column indices. The supremum of the real trace of a square unitary times a matrix is the sum of the singular values by singular value decomposition.",
+      "dependencies": "The trace norm equivalence uses the finite dimensional singular value decomposition. The target states the norm variationally in ordinary matrix operations.",
+      "hypotheses": "The norm in equation 4 is the trace norm of the second factor partial transpose. The constant subtracted before dividing by two is one.",
+      "nonvacuity": "The square unitary set contains the identity and is compact. The real trace functional is continuous and bounded above on that set.",
+      "quantifiers": "The same real valued negativity function is applied to the subject and every feasible competitor for each dimension and pair of marginals.",
+      "scope_and_credit": "Page one of the Baio et al. preprint defines negativity in equation 4. Its discussion cites Vidal and Werner and also Plenio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All tied maximizers remain within the assertion. Singular marginals and low rank joint states stay in the domain of equation 32 as stated.",
+      "clause": "all-maximizers",
+      "conclusion": "The asserted implication goes from global negativity maximality to existence of equation 32 filtering sequences for each such state.",
+      "definitions": "A globally maximizing state is a feasible state whose negativity is at least the negativity of every state with the same two marginal matrices.",
+      "dependencies": "The implication uses only the given marginal constraints and equation 4 for its antecedent, and the equation 32 filtering conditions for its consequent.",
+      "hypotheses": "The competing state ranges over the entire feasible set, including ties, with the inequality placing its negativity on the smaller or equal side.",
+      "nonvacuity": "The feasible set is nonempty and compact in finite dimension. Negativity is continuous, so each prescribed pair has at least one global maximizer.",
+      "quantifiers": "For each fixed pair, the target quantifies over every feasible subject state. Its antecedent compares that state with every feasible competitor, and its consequent supplies filters for that subject.",
+      "scope_and_credit": "This is the original conjecture in the last paragraph of Section III B on page six. Section IV independently conjectures optimality of the named two qutrit candidates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Local filters can be singular. A filter that annihilates the state at an index gives zero success probability and is excluded by the normalization condition.",
+      "clause": "local-filters",
+      "conclusion": "This scaling preserves the normalized output, keeps a positive trace positive, and can only decrease the success probability, so it preserves a zero probability limit.",
+      "definitions": "Each local filter is a contraction because the identity minus its adjoint product is positive semidefinite. The joint filter has entries given by the tensor product of the two local filters.",
+      "dependencies": "The encoding uses the ordinary tensor product action in the computational basis and the conjugate transpose for complex matrix filters.",
+      "hypotheses": "The contraction inequalities hold at every index. Any sequence in equation 32 can be scaled at each index by positive local scalars at most one to satisfy these inequalities.",
+      "nonvacuity": "Each finite local matrix can be positively rescaled to a contraction. The identity is itself an allowed local contraction.",
+      "quantifiers": "For an eligible maximizing state the target supplies two sequences, one local matrix on each given factor for each natural index.",
+      "scope_and_credit": "Section III B gives the two local filtering sequences in equation 32 and credits Michał Horodecki, Paweł Horodecki and Ryszard Horodecki for the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace remains defined for singular filters and outputs. A zero resulting trace would prevent normalization at that index.",
+      "clause": "filtered-output",
+      "conclusion": "The target constructs the same unnormalized filtered matrix and trace as equation 32, using the tensor product filter and its adjoint.",
+      "definitions": "The joint output is obtained by conjugating the subject by the tensor product filter. Its trace is real and nonnegative and gives the success probability.",
+      "dependencies": "The filter product and the real trace are computed by ordinary arithmetic on finite complex matrices.",
+      "hypotheses": "The input is a positive semidefinite joint density matrix. Congruence by any joint filter keeps the output positive semidefinite, so taking the real part of its trace preserves that trace.",
+      "nonvacuity": "Identity filters produce the original density matrix and give trace one. Thus the trace formula correctly assigns unit probability for that filtration.",
+      "quantifiers": "The joint filtered matrix and its success probability are formed at every index of the two local sequences. The same dimension determines the limit projector for the entire sequence.",
+      "scope_and_credit": "Equation 15 on page three specifies the maximally entangled projector used in equation 32 on page five of the designated Baio et al. version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient dimension fixes the projector even when the prescribed marginals have smaller support, and the normalization is valid at dimension two.",
+      "clause": "ambient-projector",
+      "conclusion": "Between two matching pairs the projector entry is one divided by the dimension. Every entry with a nonmatching row or column pair is zero.",
+      "definitions": "This is the outer product of the vector with amplitude the reciprocal square root of the dimension on matching pairs and zero on all other pairs.",
+      "dependencies": "The encoding uses finite basis indices and the scalar inclusion of the positive dimension in the complex numbers.",
+      "hypotheses": "The local dimensions coincide and have lower bound two. The basis is the computational basis of both factors.",
+      "nonvacuity": "The vector has one term per local basis label, each with squared magnitude the reciprocal of the dimension, so its norm is one.",
+      "quantifiers": "For each local dimension the target fixes the projector for every pair of joint row and column indices.",
+      "scope_and_credit": "The maximally entangled projector in equation 15 on page three is the stated limit in equation 32 on page five of the Baio et al. preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index with zero success probability cannot supply a normalized term. A vanishing initial finite prefix may be dropped when interpreting a sequence whose normalized terms are defined on a tail.",
+      "clause": "success-and-limit",
+      "conclusion": "Both limits are imposed jointly. The normalized output converges to the projector from equation 15, as required by equation 32.",
+      "definitions": "Dividing each filtered matrix entry by the real trace, embedded as a complex scalar, gives the postselected output. Finite dimensional matrix norm convergence is equivalent to entrywise convergence.",
+      "dependencies": "The limit statement uses real convergence for the traces and ordinary complex convergence for the finitely many normalized matrix entries.",
+      "hypotheses": "Every normalized term has a positive denominator. The probabilities tend to zero and the same sequence of normalized outputs is tested against the ambient singlet.",
+      "nonvacuity": "Positive probabilities can decrease to zero. For instance scaling one identity filter along a sequence keeps a singlet input fixed after normalization while reducing its success probability.",
+      "quantifiers": "Success probability is strictly positive at every natural index. The target takes its limit along the sequence and requires convergence at every pair of joint matrix indices.",
+      "scope_and_credit": "The probability and output limits are the definition in Section III B. The paper proves criteria for particular families and poses the general maximizer statement as a conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8fa747325799682542478aee384f76111302dd59362442b004e4a6a95bdbfaa",
+  "repository": "lean4human/L4H-20261211-021000-92EA-BaioFixedMarginalQuasidistillability",
+  "reviewer_operation": "site-review-DDkD-CuDM_-XKE8NqDLZEvMVEyPt83TKLDcHz-oAhTI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact conjecture appears in the closing sentence of Section III B on page six. Its preceding paragraph identifies negativity as the maximized quantity, Section II B identifies the fixed marginal set, and Section III A gives the common finite local dimension. Equation 4 fixes the norm and the transposed factor, equation 15 fixes the ambient projector, and equation 32 requires positive normalized filtering with probability tending to zero. The frozen statement and Lean target carry each of these obligations, including all maximizing states and both limits. The Section IV conjecture on specific two qutrit candidates and the family specific criteria in Section III B have distinct conclusions.",
+  "source_digest": "ccfa4420e388a3f47abb39f5bbbbfd10801b9458c0e8fa50ad0aaa51886f4f1f",
+  "target_id": "proposition"
+}
