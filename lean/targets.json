@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-021000-92EA-BaioFixedMarginalQuasidistillability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 2$, fix any two density matrices $\\alpha$ and $\\beta$ on $\\mathbb C^d$. The feasible joint states are\n$$\n\\mathcal C(\\alpha,\\beta)\n=\\{\\rho\\succeq 0:\\operatorname{Tr}\\rho=1,\\ \\operatorname{Tr}_B\\rho=\\alpha,\\ \\operatorname{Tr}_A\\rho=\\beta\\}\n$$\non $\\mathbb C^d\\otimes\\mathbb C^d$. Let $\\rho\\in\\mathcal C(\\alpha,\\beta)$ satisfy $\\mathcal N(\\sigma)\\le\\mathcal N(\\rho)$ for every $\\sigma\\in\\mathcal C(\\alpha,\\beta)$. Must every such $\\rho$ be quasidistillable to the maximally entangled state on the given two factors?",
+          "title": "Baio et al.’s quasidistillability conjecture for fixed marginals",
+          "value": "The conjecture asks whether global negativity optimality at prescribed reduced states forces approximation of a maximally entangled state by single-copy local filtering."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，任取并固定 $\\mathbb C^d$ 上的两个密度矩阵 $\\alpha$ 和 $\\beta$。在 $\\mathbb C^d\\otimes\\mathbb C^d$ 上，满足这两个边缘条件的联合态为\n$$\n\\mathcal C(\\alpha,\\beta)\n=\\{\\rho\\succeq 0:\\operatorname{Tr}\\rho=1,\\ \\operatorname{Tr}_B\\rho=\\alpha,\\ \\operatorname{Tr}_A\\rho=\\beta\\}.\n$$\n设 $\\rho\\in\\mathcal C(\\alpha,\\beta)$，且对每个 $\\sigma\\in\\mathcal C(\\alpha,\\beta)$ 都有 $\\mathcal N(\\sigma)\\le\\mathcal N(\\rho)$。每个这样的 $\\rho$ 是否都能拟蒸馏到这两个给定因子上的最大纠缠态？",
+          "title": "Baio 等人关于固定边缘态的拟蒸馏猜想",
+          "value": "这项猜想追问，给定两个约化态时，达到全局最大负性的联合态是否必能通过单份态的局部滤波逼近最大纠缠态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giuseppe Baio",
+          "Dariusz Chruściński",
+          "Paweł Horodecki",
+          "Antonino Messina",
+          "Gniewomir Sarbicki"
+        ],
+        "locator": "Page 6, final paragraph of Section III B. The filtering definition is on page 5 in Section III B, equation 32. Negativity is defined on page 1 in Section I, equation 4.",
+        "path": "README.md",
+        "prior_credit": "The five authors posed the conjecture in the final paragraph of Section III B. Their negativity definition cites Vidal and Werner, and their definition of quasidistillability follows Michał Horodecki, Paweł Horodecki and Ryszard Horodecki.",
+        "revision": "260ce3676cd8a15e59ae6065151a8c46c0b14565",
+        "sha256": "ccfa4420e388a3f47abb39f5bbbbfd10801b9458c0e8fa50ad0aaa51886f4f1f"
+      },
+      "state": "preparing",
+      "target_digest": "2faf7dff786dc6c1f296ec7a5f2be951a525ce1bf8723700e988ea1d579c02c0"
+    }
+  }
 }
