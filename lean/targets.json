@@ -35,11 +35,11 @@
         "locator": "Page 6, final paragraph of Section III B. The filtering definition is on page 5 in Section III B, equation 32. Negativity is defined on page 1 in Section I, equation 4.",
         "path": "README.md",
         "prior_credit": "The five authors posed the conjecture in the final paragraph of Section III B. Their negativity definition cites Vidal and Werner, and their definition of quasidistillability follows Michał Horodecki, Paweł Horodecki and Ryszard Horodecki.",
-        "revision": "260ce3676cd8a15e59ae6065151a8c46c0b14565",
-        "sha256": "ccfa4420e388a3f47abb39f5bbbbfd10801b9458c0e8fa50ad0aaa51886f4f1f"
+        "revision": "c1a66426c4648c21caa3b4a07f32897bb0d8d0c4",
+        "sha256": "d20109a3110039f701d952b3220ea5ea2c1571cdfda8aa5b6b6fa6aee8f52c9e"
       },
       "state": "preparing",
-      "target_digest": "2faf7dff786dc6c1f296ec7a5f2be951a525ce1bf8723700e988ea1d579c02c0"
+      "target_digest": "cfdf116f1e90914a6877fee5facb09336ed6c55049a7a487423b5eaa73ca3d8d"
     }
   }
 }
