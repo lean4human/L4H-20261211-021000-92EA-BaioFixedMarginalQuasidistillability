@@ -1,0 +1,127 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $d\\ge 2$, fix any two density matrices $\\alpha$ and $\\beta$ on $\\mathbb C^d$.",
+      "id": "dimension",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d →\n    let isPositive := fun {ι : Type} [Fintype ι] (R : Matrix ι ι ℂ) =>\n      R.IsHermitian ∧ ∀ v : ι → ℂ,\n        0 ≤ (Finset.univ.sum (fun i =>\n          Finset.univ.sum (fun j => star (v i) * R i j * v j))).re\n    let isDensity := fun {ι : Type} [Fintype ι] (R : Matrix ι ι ℂ) =>\n      isPositive R ∧ Matrix.trace R = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal C(\\alpha,\\beta)\n=\\{\\rho\\succeq 0:\\operatorname{Tr}\\rho=1,\\ \\operatorname{Tr}_B\\rho=\\alpha,\\ \\operatorname{Tr}_A\\rho=\\beta\\}\n$$",
+      "id": "feasible-states",
+      "lean_fragment": "    ∀ marginalA marginalB : Matrix (Fin d) (Fin d) ℂ,\n      isDensity marginalA → isDensity marginalB →\n      let feasible := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n        isDensity R ∧ partialTraceB R = marginalA ∧ partialTraceA R = marginalB",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}_B\\rho=\\alpha,\\ \\operatorname{Tr}_A\\rho=\\beta",
+      "id": "partial-traces",
+      "lean_fragment": "    let partialTraceB := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (fun i k => Finset.univ.sum (fun j : Fin d => R (i, j) (k, j)) :\n        Matrix (Fin d) (Fin d) ℂ)\n    let partialTraceA := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (fun j l => Finset.univ.sum (fun i : Fin d => R (i, j) (i, l)) :\n        Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density matrices are Hermitian positive semidefinite and have trace one. Write $\\mathcal N(\\tau)=(\\|\\tau^{T_B}\\|_1-1)/2$, where $T_B$ is transposition on the second factor in its computational basis and $\\|\\cdot\\|_1$ is the sum of the singular values.",
+      "id": "negativity",
+      "lean_fragment": "    let partialTransposeB := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (fun x y => R (x.1, y.2) (y.1, x.2) :\n        Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    let traceNorm := fun (M : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      sSup {r : ℝ | ∃ U : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n        U.conjTranspose * U = 1 ∧ r = (Matrix.trace (U * M)).re}\n    let negativity := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (traceNorm (partialTransposeB R) - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on $\\mathbb C^d\\otimes\\mathbb C^d$. Let $\\rho\\in\\mathcal C(\\alpha,\\beta)$ satisfy $\\mathcal N(\\sigma)\\le\\mathcal N(\\rho)$ for every $\\sigma\\in\\mathcal C(\\alpha,\\beta)$. Must every such $\\rho$ be quasidistillable to the maximally entangled state on the given two factors?",
+      "id": "all-maximizers",
+      "lean_fragment": "      ∀ ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n        feasible ρ → (∀ σ, feasible σ → negativity σ ≤ negativity ρ) →\n        ∃ A B : ℕ → Matrix (Fin d) (Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For quasidistillability, require sequences of local filters $(A_n)$ and $(B_n)$ on $\\mathbb C^d$, with $A_n^\\dagger A_n\\preceq I_d$ and $B_n^\\dagger B_n\\preceq I_d$. Define",
+      "id": "local-filters",
+      "lean_fragment": "    let isFilter := fun (F : Matrix (Fin d) (Fin d) ℂ) =>\n      isPositive (1 - F.conjTranspose * F)\n    let filterProduct := fun (A B : Matrix (Fin d) (Fin d) ℂ) =>\n      (fun x y => A x.1 y.1 * B x.2 y.2 :\n        Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nX_n=(A_n\\otimes B_n)\\rho(A_n\\otimes B_n)^\\dagger,\\qquad\np_n=\\operatorname{Tr}X_n,\\qquad\n\\lvert\\Phi_d\\rangle=d^{-1/2}\\sum_{i=1}^{d}\\lvert i,i\\rangle .\n$$",
+      "id": "filtered-output",
+      "lean_fragment": "          let filtered := fun n =>\n            let K : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := filterProduct (A n) (B n)\n            K * ρ * K.conjTranspose\n          let probability := fun n => (Matrix.trace (filtered n)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert\\Phi_d\\rangle=d^{-1/2}\\sum_{i=1}^{d}\\lvert i,i\\rangle .",
+      "id": "ambient-projector",
+      "lean_fragment": "    let singlet : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := fun x y =>\n      if x.1 = x.2 ∧ y.1 = y.2 then 1 / (d : ℂ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The required conditions are $p_n>0$ for every $n$, $p_n\\to 0$, and $X_n/p_n\\to\\lvert\\Phi_d\\rangle\\langle\\Phi_d\\rvert$. The last limit may be read entrywise, equivalently in any matrix norm in this finite dimension.",
+      "id": "success-and-limit",
+      "lean_fragment": "          (∀ n, isFilter (A n) ∧ isFilter (B n) ∧ 0 < probability n) ∧\n          Filter.Tendsto probability Filter.atTop (nhds (0 : ℝ)) ∧\n          ∀ i j, Filter.Tendsto (fun n => filtered n i j / (probability n : ℂ))\n            Filter.atTop (nhds (singlet i j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1a66426c4648c21caa3b4a07f32897bb0d8d0c4",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether every global negativity maximizer with the prescribed marginals can approach the maximally entangled state of the original local dimension by filtering a single copy locally, with positive success probabilities tending to zero.",
+      "credit": "Giuseppe Baio, Dariusz Chruściński, Paweł Horodecki, Antonino Messina and Gniewomir Sarbicki posed the conjecture in 2019. Their preprint cites Vidal and Werner and Plenio in its discussion of negativity. It cites Michał Horodecki, Paweł Horodecki and Ryszard Horodecki for the definition of quasidistillability.",
+      "motivation": "The two reduced states can be fixed by local information while the joint state is still unknown. Maximizing negativity over the compatible joint states gives an upper bound on the entanglement allowed by that information.",
+      "statement": "For each integer $d\\ge 2$, fix any two density matrices $\\alpha$ and $\\beta$ on $\\mathbb C^d$. The feasible joint states are\n$$\n\\mathcal C(\\alpha,\\beta)\n=\\{\\rho\\succeq 0:\\operatorname{Tr}\\rho=1,\\ \\operatorname{Tr}_B\\rho=\\alpha,\\ \\operatorname{Tr}_A\\rho=\\beta\\}\n$$\non $\\mathbb C^d\\otimes\\mathbb C^d$. Let $\\rho\\in\\mathcal C(\\alpha,\\beta)$ satisfy $\\mathcal N(\\sigma)\\le\\mathcal N(\\rho)$ for every $\\sigma\\in\\mathcal C(\\alpha,\\beta)$. Must every such $\\rho$ be quasidistillable to the maximally entangled state on the given two factors?",
+      "title": "Baio et al.’s quasidistillability conjecture for fixed marginals"
+    },
+    "zh": {
+      "contribution": "猜想询问每一个满足给定边缘条件的全局负性最大化者，是否都能通过对单份态施加局部滤波，逼近原局部维数上的最大纠缠态，同时让每次严格为正的成功概率趋于零。",
+      "credit": "Giuseppe Baio、Dariusz Chruściński、Paweł Horodecki、Antonino Messina 和 Gniewomir Sarbicki 于二零一九年提出这项猜想。原文讨论负性时引用 Vidal 和 Werner 以及 Plenio，定义拟蒸馏时引用 Michał Horodecki、Paweł Horodecki 和 Ryszard Horodecki。",
+      "motivation": "局部信息可以确定两个约化态，联合态仍有多种可能。对所有相容联合态最大化负性，可以得到这些局部信息所允许的纠缠上界。",
+      "statement": "对每个整数 $d\\ge 2$，任取并固定 $\\mathbb C^d$ 上的两个密度矩阵 $\\alpha$ 和 $\\beta$。在 $\\mathbb C^d\\otimes\\mathbb C^d$ 上，满足这两个边缘条件的联合态为\n$$\n\\mathcal C(\\alpha,\\beta)\n=\\{\\rho\\succeq 0:\\operatorname{Tr}\\rho=1,\\ \\operatorname{Tr}_B\\rho=\\alpha,\\ \\operatorname{Tr}_A\\rho=\\beta\\}.\n$$\n设 $\\rho\\in\\mathcal C(\\alpha,\\beta)$，且对每个 $\\sigma\\in\\mathcal C(\\alpha,\\beta)$ 都有 $\\mathcal N(\\sigma)\\le\\mathcal N(\\rho)$。每个这样的 $\\rho$ 是否都能拟蒸馏到这两个给定因子上的最大纠缠态？",
+      "title": "Baio 等人关于固定边缘态的拟蒸馏猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-021000-92EA-BaioFixedMarginalQuasidistillability",
+  "review_scope": {
+    "boundary_cases": "Dimension two, singular density matrices and tied maximizers remain in scope. The projector uses the given ambient dimension. Positive trace is required at each normalized output.",
+    "correspondence": {
+      "conclusion": "Every such maximizer admits two local filter sequences with strictly positive success probability at each index tending to zero and normalized output converging to the ambient maximally entangled projector.",
+      "correspondence": "The Lean target uses finite complex matrices, the two distinct partial traces, second factor partial transpose, and the equivalent unitary variational trace norm. Per index positive rescaling converts the local filters to contractions, and entrywise convergence implements the finite dimensional output limit.",
+      "definitions": "Section Two, subsection B identifies the fixed-marginal set. Equation thirty-six confirms both partial trace orders. Equation fifteen specifies the maximally entangled projector. Equations four and thirty-two define negativity and quasidistillability respectively.",
+      "hypotheses": "Both local Hilbert spaces have the same finite dimension at least two. Their prescribed marginals are density matrices, and the joint state is a global negativity maximizer among the states with exactly those two marginals.",
+      "reviewer": "site-review-nQEebTGGjtM2sYfYbnBL2ojuX_PtMju8FP-PQAORA7Q",
+      "scope": "This is the general conjecture in Section Three, subsection B of the five authors. Section Four concerns the global optimality of particular two qutrit candidates. The theorems and appendices of Section Three, subsection B provide criteria within specified classes.",
+      "source_statement": "In the last paragraph of Section Three, subsection B on page six, Baio and coauthors conjecture quasidistillability for all fixed-marginal maximally entangled states in arbitrary dimensions. The preceding discussion specifies negativity as the maximized quantity and the paper works with equal finite factor dimensions."
+    },
+    "dependencies": "The target imports Mathlib for finite matrices, complex numbers, finite sums, real suprema and filters. The mathematical comparisons use equations 4, 15 and 32 and the fixed marginal set from Section Two, subsection B.",
+    "domains": "The domain consists of finite bipartite complex states on equal local dimensions, with all local density matrices as prescribed marginals and all compatible joint density matrices as competitors.",
+    "nonvacuity": "The product of the two marginals supplies a feasible state. Compactness and continuity guarantee that negativity attains a maximum in each such feasible set.",
+    "preparer": "site-publication-c1a66426c4648c21caa3b4a07f32897bb0d8d0c4",
+    "reviewer": "site-review-nQEebTGGjtM2sYfYbnBL2ojuX_PtMju8FP-PQAORA7Q",
+    "source_sha256": "d20109a3110039f701d952b3220ea5ea2c1571cdfda8aa5b6b6fa6aee8f52c9e",
+    "target_digest": "cfdf116f1e90914a6877fee5facb09336ed6c55049a7a487423b5eaa73ca3d8d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giuseppe Baio",
+      "Dariusz Chruściński",
+      "Paweł Horodecki",
+      "Antonino Messina",
+      "Gniewomir Sarbicki"
+    ],
+    "locator": "Page 6, final paragraph of Section III B. The filtering definition is on page 5 in Section III B, equation 32. Negativity is defined on page 1 in Section I, equation 4.",
+    "path": "README.md",
+    "prior_credit": "The five authors posed the conjecture in the final paragraph of Section III B. Their negativity definition cites Vidal and Werner, and their definition of quasidistillability follows Michał Horodecki, Paweł Horodecki and Ryszard Horodecki.",
+    "revision": "c1a66426c4648c21caa3b4a07f32897bb0d8d0c4",
+    "sha256": "d20109a3110039f701d952b3220ea5ea2c1571cdfda8aa5b6b6fa6aee8f52c9e"
+  },
+  "source_digest": "d20109a3110039f701d952b3220ea5ea2c1571cdfda8aa5b6b6fa6aee8f52c9e",
+  "sources": {
+    "README.md": {
+      "sha256": "d20109a3110039f701d952b3220ea5ea2c1571cdfda8aa5b6b6fa6aee8f52c9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    let isPositive := fun {ι : Type} [Fintype ι] (R : Matrix ι ι ℂ) =>\n      R.IsHermitian ∧ ∀ v : ι → ℂ,\n        0 ≤ (Finset.univ.sum (fun i =>\n          Finset.univ.sum (fun j => star (v i) * R i j * v j))).re\n    let isDensity := fun {ι : Type} [Fintype ι] (R : Matrix ι ι ℂ) =>\n      isPositive R ∧ Matrix.trace R = 1\n    let partialTraceB := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (fun i k => Finset.univ.sum (fun j : Fin d => R (i, j) (k, j)) :\n        Matrix (Fin d) (Fin d) ℂ)\n    let partialTraceA := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (fun j l => Finset.univ.sum (fun i : Fin d => R (i, j) (i, l)) :\n        Matrix (Fin d) (Fin d) ℂ)\n    let partialTransposeB := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (fun x y => R (x.1, y.2) (y.1, x.2) :\n        Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    let traceNorm := fun (M : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      sSup {r : ℝ | ∃ U : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n        U.conjTranspose * U = 1 ∧ r = (Matrix.trace (U * M)).re}\n    let negativity := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n      (traceNorm (partialTransposeB R) - 1) / 2\n    let isFilter := fun (F : Matrix (Fin d) (Fin d) ℂ) =>\n      isPositive (1 - F.conjTranspose * F)\n    let filterProduct := fun (A B : Matrix (Fin d) (Fin d) ℂ) =>\n      (fun x y => A x.1 y.1 * B x.2 y.2 :\n        Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ)\n    let singlet : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := fun x y =>\n      if x.1 = x.2 ∧ y.1 = y.2 then 1 / (d : ℂ) else 0\n    ∀ marginalA marginalB : Matrix (Fin d) (Fin d) ℂ,\n      isDensity marginalA → isDensity marginalB →\n      let feasible := fun (R : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) =>\n        isDensity R ∧ partialTraceB R = marginalA ∧ partialTraceA R = marginalB\n      ∀ ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n        feasible ρ → (∀ σ, feasible σ → negativity σ ≤ negativity ρ) →\n        ∃ A B : ℕ → Matrix (Fin d) (Fin d) ℂ,\n          let filtered := fun n =>\n            let K : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := filterProduct (A n) (B n)\n            K * ρ * K.conjTranspose\n          let probability := fun n => (Matrix.trace (filtered n)).re\n          (∀ n, isFilter (A n) ∧ isFilter (B n) ∧ 0 < probability n) ∧\n          Filter.Tendsto probability Filter.atTop (nhds (0 : ℝ)) ∧\n          ∀ i j, Filter.Tendsto (fun n => filtered n i j / (probability n : ℂ))\n            Filter.atTop (nhds (singlet i j))\n",
+    "state": "preparing",
+    "target_digest": "cfdf116f1e90914a6877fee5facb09336ed6c55049a7a487423b5eaa73ca3d8d"
+  },
+  "target_id": "proposition"
+}
