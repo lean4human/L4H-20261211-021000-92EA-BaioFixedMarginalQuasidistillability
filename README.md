@@ -25,6 +25,25 @@ p_n=\operatorname{Tr}X_n,\qquad
 $$
 The required conditions are $p_n>0$ for every $n$, $p_n\to 0$, and $X_n/p_n\to\lvert\Phi_d\rangle\langle\Phi_d\rvert$. The last limit may be read entrywise, equivalently in any matrix norm in this finite dimension.
 
+## Source attribution
+
+Authors: Giuseppe Baio, Dariusz Chruściński, Paweł Horodecki, Antonino Messina, Gniewomir Sarbicki
+
+Location: Page 6, final paragraph of Section III B. The filtering definition is on page 5 in Section III B, equation 32. Negativity is defined on page 1 in Section I, equation 4.
+
+The five authors posed the conjecture in the final paragraph of Section III B. Their negativity definition cites Vidal and Werner, and their definition of quasidistillability follows Michał Horodecki, Paweł Horodecki and Ryszard Horodecki.
+
+Previous manuscript commit: `260ce3676cd8a15e59ae6065151a8c46c0b14565`
+
+## 中文题面
+
+对每个整数 $d\ge 2$，任取并固定 $\mathbb C^d$ 上的两个密度矩阵 $\alpha$ 和 $\beta$。在 $\mathbb C^d\otimes\mathbb C^d$ 上，满足这两个边缘条件的联合态为
+$$
+\mathcal C(\alpha,\beta)
+=\{\rho\succeq 0:\operatorname{Tr}\rho=1,\ \operatorname{Tr}_B\rho=\alpha,\ \operatorname{Tr}_A\rho=\beta\}.
+$$
+设 $\rho\in\mathcal C(\alpha,\beta)$，且对每个 $\sigma\in\mathcal C(\alpha,\beta)$ 都有 $\mathcal N(\sigma)\le\mathcal N(\rho)$。每个这样的 $\rho$ 是否都能拟蒸馏到这两个给定因子上的最大纠缠态？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

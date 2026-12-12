@@ -37,7 +37,7 @@ def wishpool_target_prop : Prop :=
         feasible ρ → (∀ σ, feasible σ → negativity σ ≤ negativity ρ) →
         ∃ A B : ℕ → Matrix (Fin d) (Fin d) ℂ,
           let filtered := fun n =>
-            let K := filterProduct (A n) (B n)
+            let K : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ := filterProduct (A n) (B n)
             K * ρ * K.conjTranspose
           let probability := fun n => (Matrix.trace (filtered n)).re
           (∀ n, isFilter (A n) ∧ isFilter (B n) ∧ 0 < probability n) ∧
